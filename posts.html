@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posts - Blog Content Creator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-feather-alt"></i>
+                    <span>BlogCraft</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="posts.html" class="nav-link active">Posts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="categories.html" class="nav-link">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="newsletter.html" class="nav-link">Newsletter</a>
+                    </li>
+                </ul>
+                <div class="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="page-header">
+            <div class="container">
+                <div class="page-header-content">
+                    <h1 class="page-title">Blog Posts</h1>
+                    <p class="page-subtitle">Create, edit, and manage your blog content</p>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary" id="createPostBtn">
+                        <i class="fas fa-plus"></i> New Post
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="posts-section">
+            <div class="container">
+                <div class="posts-toolbar">
+                    <div class="toolbar-left">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search posts..." id="searchPosts">
+                        </div>
+                        <div class="filter-dropdown">
+                            <select class="filter-select" id="categoryFilter">
+                                <option value="">All Categories</option>
+                                <option value="technology">Technology</option>
+                                <option value="design">Design</option>
+                                <option value="marketing">Marketing</option>
+                                <option value="business">Business</option>
+                            </select>
+                        </div>
+                        <div class="filter-dropdown">
+                            <select class="filter-select" id="statusFilter">
+                                <option value="">All Status</option>
+                                <option value="published">Published</option>
+                                <option value="draft">Draft</option>
+                                <option value="scheduled">Scheduled</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="toolbar-right">
+                        <div class="view-toggle">
+                            <button class="view-btn active" data-view="grid">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button class="view-btn" data-view="list">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="posts-container">
+                    <div class="posts-grid" id="postsGrid">
+                        <div class="post-item" data-category="technology" data-status="published">
+                            <div class="post-thumbnail">
+                                <img src="https://picsum.photos/seed/post1/300/200.jpg" alt="Post thumbnail">
+                                <div class="post-status published">
+                                    <i class="fas fa-check-circle"></i> Published
+                                </div>
+                            </div>
+                            <div class="post-info">
+                                <div class="post-meta-top">
+                                    <span class="post-category-tag">Technology</span>
+                                    <span class="post-date">Feb 5, 2026</span>
+                                </div>
+                                <h3 class="post-title">Getting Started with Web Development</h3>
+                                <p class="post-excerpt">Learn the fundamentals of web development and start your journey as a developer...</p>
+                                <div class="post-stats">
+                                    <span class="stat"><i class="fas fa-eye"></i> 1,234</span>
+                                    <span class="stat"><i class="fas fa-heart"></i> 89</span>
+                                    <span class="stat"><i class="fas fa-comment"></i> 12</span>
+                                </div>
+                                <div class="post-actions">
+                                    <button class="btn-action edit" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-action duplicate" title="Duplicate">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                    <button class="btn-action delete" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="post-item" data-category="design" data-status="draft">
+                            <div class="post-thumbnail">
+                                <img src="https://picsum.photos/seed/post2/300/200.jpg" alt="Post thumbnail">
+                                <div class="post-status draft">
+                                    <i class="fas fa-file-alt"></i> Draft
+                                </div>
+                            </div>
+                            <div class="post-info">
+                                <div class="post-meta-top">
+                                    <span class="post-category-tag">Design</span>
+                                    <span class="post-date">Feb 3, 2026</span>
+                                </div>
+                                <h3 class="post-title">UI/UX Best Practices for 2026</h3>
+                                <p class="post-excerpt">Discover the latest trends and best practices in user interface and experience design...</p>
+                                <div class="post-stats">
+                                    <span class="stat"><i class="fas fa-eye"></i> 0</span>
+                                    <span class="stat"><i class="fas fa-heart"></i> 0</span>
+                                    <span class="stat"><i class="fas fa-comment"></i> 0</span>
+                                </div>
+                                <div class="post-actions">
+                                    <button class="btn-action edit" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-action duplicate" title="Duplicate">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                    <button class="btn-action delete" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="post-item" data-category="marketing" data-status="published">
+                            <div class="post-thumbnail">
+                                <img src="https://picsum.photos/seed/post3/300/200.jpg" alt="Post thumbnail">
+                                <div class="post-status published">
+                                    <i class="fas fa-check-circle"></i> Published
+                                </div>
+                            </div>
+                            <div class="post-info">
+                                <div class="post-meta-top">
+                                    <span class="post-category-tag">Marketing</span>
+                                    <span class="post-date">Feb 1, 2026</span>
+                                </div>
+                                <h3 class="post-title">Content Marketing Strategies That Work</h3>
+                                <p class="post-excerpt">Explore proven content marketing strategies to grow your audience and engagement...</p>
+                                <div class="post-stats">
+                                    <span class="stat"><i class="fas fa-eye"></i> 2,567</span>
+                                    <span class="stat"><i class="fas fa-heart"></i> 156</span>
+                                    <span class="stat"><i class="fas fa-comment"></i> 34</span>
+                                </div>
+                                <div class="post-actions">
+                                    <button class="btn-action edit" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-action duplicate" title="Duplicate">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                    <button class="btn-action delete" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="post-item" data-category="business" data-status="scheduled">
+                            <div class="post-thumbnail">
+                                <img src="https://picsum.photos/seed/post4/300/200.jpg" alt="Post thumbnail">
+                                <div class="post-status scheduled">
+                                    <i class="fas fa-clock"></i> Scheduled
+                                </div>
+                            </div>
+                            <div class="post-info">
+                                <div class="post-meta-top">
+                                    <span class="post-category-tag">Business</span>
+                                    <span class="post-date">Feb 10, 2026</span>
+                                </div>
+                                <h3 class="post-title">Building a Successful Startup in 2026</h3>
+                                <p class="post-excerpt">Key insights and strategies for building a successful startup in today's competitive market...</p>
+                                <div class="post-stats">
+                                    <span class="stat"><i class="fas fa-eye"></i> 0</span>
+                                    <span class="stat"><i class="fas fa-heart"></i> 0</span>
+                                    <span class="stat"><i class="fas fa-comment"></i> 0</span>
+                                </div>
+                                <div class="post-actions">
+                                    <button class="btn-action edit" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-action duplicate" title="Duplicate">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                    <button class="btn-action delete" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pagination">
+                    <button class="btn-pagination prev" disabled>
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <div class="page-numbers">
+                        <button class="page-number active">1</button>
+                        <button class="page-number">2</button>
+                        <button class="page-number">3</button>
+                        <span class="page-dots">...</span>
+                        <button class="page-number">8</button>
+                    </div>
+                    <button class="btn-pagination next">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal" id="createPostModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Create New Post</h2>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="post-form" id="postForm">
+                    <div class="form-group">
+                        <label for="postTitle">Post Title</label>
+                        <input type="text" id="postTitle" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="postCategory">Category</label>
+                        <select id="postCategory" name="category" required>
+                            <option value="">Select a category</option>
+                            <option value="technology">Technology</option>
+                            <option value="design">Design</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="business">Business</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="postExcerpt">Excerpt</label>
+                        <textarea id="postExcerpt" name="excerpt" rows="3" placeholder="Brief description of your post..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="postContent">Content</label>
+                        <div class="editor-toolbar">
+                            <button type="button" class="editor-btn" data-command="bold">
+                                <i class="fas fa-bold"></i>
+                            </button>
+                            <button type="button" class="editor-btn" data-command="italic">
+                                <i class="fas fa-italic"></i>
+                            </button>
+                            <button type="button" class="editor-btn" data-command="underline">
+                                <i class="fas fa-underline"></i>
+                            </button>
+                            <button type="button" class="editor-btn" data-command="insertUnorderedList">
+                                <i class="fas fa-list-ul"></i>
+                            </button>
+                            <button type="button" class="editor-btn" data-command="insertOrderedList">
+                                <i class="fas fa-list-ol"></i>
+                            </button>
+                            <button type="button" class="editor-btn" data-command="createLink">
+                                <i class="fas fa-link"></i>
+                            </button>
+                            <button type="button" class="editor-btn" data-command="insertImage">
+                                <i class="fas fa-image"></i>
+                            </button>
+                        </div>
+                        <div class="editor-content" contenteditable="true" id="postContent"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="postTags">Tags</label>
+                        <input type="text" id="postTags" name="tags" placeholder="Enter tags separated by commas...">
+                    </div>
+                    <div class="form-group">
+                        <label for="postStatus">Status</label>
+                        <select id="postStatus" name="status" required>
+                            <option value="draft">Draft</option>
+                            <option value="published">Published</option>
+                            <option value="scheduled">Scheduled</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                <button type="submit" form="postForm" class="btn btn-primary">Create Post</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-feather-alt"></i>
+                        <span>BlogCraft</span>
+                    </div>
+                    <p class="footer-description">Create, manage, and publish amazing blog content with our powerful content creation platform.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="posts.html">Posts</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="newsletter.html">Newsletter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 BlogCraft. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

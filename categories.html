@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - Blog Content Creator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-feather-alt"></i>
+                    <span>BlogCraft</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="posts.html" class="nav-link">Posts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="categories.html" class="nav-link active">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="newsletter.html" class="nav-link">Newsletter</a>
+                    </li>
+                </ul>
+                <div class="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="page-header">
+            <div class="container">
+                <div class="page-header-content">
+                    <h1 class="page-title">Categories</h1>
+                    <p class="page-subtitle">Organize your content with custom categories</p>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary" id="createCategoryBtn">
+                        <i class="fas fa-plus"></i> New Category
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories-section">
+            <div class="container">
+                <div class="categories-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-folder"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Total Categories</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number">156</div>
+                            <div class="stat-label">Total Posts</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number">48</div>
+                            <div class="stat-label">Total Tags</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="categories-toolbar">
+                    <div class="toolbar-left">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search categories..." id="searchCategories">
+                        </div>
+                        <div class="sort-dropdown">
+                            <select class="sort-select" id="sortCategories">
+                                <option value="name">Sort by Name</option>
+                                <option value="posts">Sort by Posts</option>
+                                <option value="created">Sort by Created</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="toolbar-right">
+                        <div class="view-toggle">
+                            <button class="view-btn active" data-view="grid">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button class="view-btn" data-view="list">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="categories-container">
+                    <div class="categories-grid" id="categoriesGrid">
+                        <div class="category-card">
+                            <div class="category-header">
+                                <div class="category-icon">
+                                    <i class="fas fa-laptop-code"></i>
+                                </div>
+                                <div class="category-actions">
+                                    <button class="btn-action edit" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-action delete" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="category-content">
+                                <h3 class="category-name">Technology</h3>
+                                <p class="category-description">Latest tech news, tutorials, and insights on web development, programming, and emerging technologies.</p>
+                                <div class="category-stats">
+                                    <span class="stat"><i class="fas fa-file-alt"></i> 45 posts</span>
+                                    <span class="stat"><i class="fas fa-eye"></i> 12.5k views</span>
+                                </div>
+                            </div>
+                            <div class="category-footer">
+                                <div class="category-color" style="background-color: #3b82f6;"></div>
+                                <span class="category-slug">/technology</span>
+                            </div>
+                        </div>
+
+                        <div class="category-card">
+                            <div class="category-header">
+                                <div class="category-icon">
+                                    <i class="fas fa-palette"></i>
+                                </div>
+                                <div class="category-actions">
+                                    <button class="btn-action edit" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-action delete" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="category-content">
+                                <h3 class="category-name">Design</h3>
+                                <p class="category-description">UI/UX design principles, tutorials, case studies, and the latest design trends and tools.</p>
+                                <div class="category-stats">
+                                    <span class="stat"><i class="fas fa-file-alt"></i> 32 posts</span>
+                                    <span class="stat"><i class="fas fa-eye"></i> 8.7k views</span>
+                                </div>
+                            </div>
+                            <div class="category-footer">
+                                <div class="category-color" style="background-color: #8b5cf6;"></div>
+                                <span class="category-slug">/design</span>
+                            </div>
+                        </div>
+
+                        <div class="category-card">
+                            <div class="category-header">
+                                <div class="category-icon">
+                                    <i class="fas fa-bullhorn"></i>
+                                </div>
+                                <div class="category-actions">
+                                    <button class="btn-action edit" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-action delete" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="category-content">
+                                <h3 class="category-name">Marketing</h3>
+                                <p class="category-description">Digital marketing strategies, SEO tips, content marketing, and social media best practices.</p>
+                                <div class="category-stats">
+                                    <span class="stat"><i class="fas fa-file-alt"></i> 28 posts</span>
+                                    <span class="stat"><i class="fas fa-eye"></i> 6.3k views</span>
+                                </div>
+                            </div>
+                            <div class="category-footer">
+                                <div class="category-color" style="background-color: #10b981;"></div>
+                                <span class="category-slug">/marketing</span>
+                            </div>
+                        </div>
+
+                        <div class="category-card">
+                            <div class="category-header">
+                                <div class="category-icon">
+                                    <i class="fas fa-briefcase"></i>
+                                </div>
+                                <div class="category-actions">
+                                    <button class="btn-action edit" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-action delete" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="category-content">
+                                <h3 class="category-name">Business</h3>
+                                <p class="category-description">Entrepreneurship, startup advice, business strategies, and leadership insights for success.</p>
+                                <div class="category-stats">
+                                    <span class="stat"><i class="fas fa-file-alt"></i> 21 posts</span>
+                                    <span class="stat"><i class="fas fa-eye"></i> 4.8k views</span>
+                                </div>
+                            </div>
+                            <div class="category-footer">
+                                <div class="category-color" style="background-color: #f59e0b;"></div>
+                                <span class="category-slug">/business</span>
+                            </div>
+                        </div>
+
+                        <div class="category-card">
+                            <div class="category-header">
+                                <div class="category-icon">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                                <div class="category-actions">
+                                    <button class="btn-action edit" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-action delete" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="category-content">
+                                <h3 class="category-name">Photography</h3>
+                                <p class="category-description">Photography tips, techniques, gear reviews, and creative inspiration for photographers.</p>
+                                <div class="category-stats">
+                                    <span class="stat"><i class="fas fa-file-alt"></i> 15 posts</span>
+                                    <span class="stat"><i class="fas fa-eye"></i> 3.2k views</span>
+                                </div>
+                            </div>
+                            <div class="category-footer">
+                                <div class="category-color" style="background-color: #ef4444;"></div>
+                                <span class="category-slug">/photography</span>
+                            </div>
+                        </div>
+
+                        <div class="category-card">
+                            <div class="category-header">
+                                <div class="category-icon">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div class="category-actions">
+                                    <button class="btn-action edit" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-action delete" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="category-content">
+                                <h3 class="category-name">Lifestyle</h3>
+                                <p class="category-description">Personal development, wellness, travel, and lifestyle tips for a balanced life.</p>
+                                <div class="category-stats">
+                                    <span class="stat"><i class="fas fa-file-alt"></i> 15 posts</span>
+                                    <span class="stat"><i class="fas fa-eye"></i> 2.9k views</span>
+                                </div>
+                            </div>
+                            <div class="category-footer">
+                                <div class="category-color" style="background-color: #ec4899;"></div>
+                                <span class="category-slug">/lifestyle</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="category-analytics">
+            <div class="container">
+                <h2 class="section-title">Category Analytics</h2>
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3 class="analytics-title">Most Popular Categories</h3>
+                        <div class="popular-categories">
+                            <div class="popular-item">
+                                <span class="category-name">Technology</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 85%;"></div>
+                                </div>
+                                <span class="category-percentage">85%</span>
+                            </div>
+                            <div class="popular-item">
+                                <span class="category-name">Design</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 72%;"></div>
+                                </div>
+                                <span class="category-percentage">72%</span>
+                            </div>
+                            <div class="popular-item">
+                                <span class="category-name">Marketing</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 68%;"></div>
+                                </div>
+                                <span class="category-percentage">68%</span>
+                            </div>
+                            <div class="popular-item">
+                                <span class="category-name">Business</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 54%;"></div>
+                                </div>
+                                <span class="category-percentage">54%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h3 class="analytics-title">Recent Activity</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-plus"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p class="activity-text">New post in <strong>Technology</strong></p>
+                                    <span class="activity-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-edit"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p class="activity-text">Category <strong>Design</strong> updated</p>
+                                    <span class="activity-time">5 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-trash"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p class="activity-text">Category <strong>Old Category</strong> deleted</p>
+                                    <span class="activity-time">1 day ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-plus"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p class="activity-text">New category <strong>Photography</strong> created</p>
+                                    <span class="activity-time">2 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal" id="createCategoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Create New Category</h2>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="category-form" id="categoryForm">
+                    <div class="form-group">
+                        <label for="categoryName">Category Name</label>
+                        <input type="text" id="categoryName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="categorySlug">URL Slug</label>
+                        <input type="text" id="categorySlug" name="slug" placeholder="category-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="categoryDescription">Description</label>
+                        <textarea id="categoryDescription" name="description" rows="3" placeholder="Describe your category..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="categoryIcon">Icon</label>
+                        <div class="icon-selector">
+                            <input type="text" id="categoryIcon" name="icon" placeholder="fas fa-icon-name">
+                            <div class="icon-preview">
+                                <i class="fas fa-folder"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="categoryColor">Color</label>
+                        <div class="color-selector">
+                            <input type="color" id="categoryColor" name="color" value="#3b82f6">
+                            <div class="color-presets">
+                                <button type="button" class="color-preset" data-color="#3b82f6" style="background-color: #3b82f6;"></button>
+                                <button type="button" class="color-preset" data-color="#8b5cf6" style="background-color: #8b5cf6;"></button>
+                                <button type="button" class="color-preset" data-color="#10b981" style="background-color: #10b981;"></button>
+                                <button type="button" class="color-preset" data-color="#f59e0b" style="background-color: #f59e0b;"></button>
+                                <button type="button" class="color-preset" data-color="#ef4444" style="background-color: #ef4444;"></button>
+                                <button type="button" class="color-preset" data-color="#ec4899" style="background-color: #ec4899;"></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="categoryParent">Parent Category</label>
+                        <select id="categoryParent" name="parent">
+                            <option value="">No parent (top level)</option>
+                            <option value="technology">Technology</option>
+                            <option value="design">Design</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="business">Business</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                <button type="submit" form="categoryForm" class="btn btn-primary">Create Category</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-feather-alt"></i>
+                        <span>BlogCraft</span>
+                    </div>
+                    <p class="footer-description">Create, manage, and publish amazing blog content with our powerful content creation platform.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="posts.html">Posts</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="newsletter.html">Newsletter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 BlogCraft. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

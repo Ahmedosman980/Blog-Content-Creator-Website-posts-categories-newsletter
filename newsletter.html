@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newsletter - Blog Content Creator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-feather-alt"></i>
+                    <span>BlogCraft</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="posts.html" class="nav-link">Posts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="categories.html" class="nav-link">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="newsletter.html" class="nav-link active">Newsletter</a>
+                    </li>
+                </ul>
+                <div class="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="page-header">
+            <div class="container">
+                <div class="page-header-content">
+                    <h1 class="page-title">Newsletter</h1>
+                    <p class="page-subtitle">Manage subscribers and create email campaigns</p>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary" id="createCampaignBtn">
+                        <i class="fas fa-plus"></i> New Campaign
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="newsletter-overview">
+            <div class="container">
+                <div class="overview-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number">8,942</div>
+                            <div class="stat-label">Total Subscribers</div>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> 12.5%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number">156</div>
+                            <div class="stat-label">Campaigns Sent</div>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> 8.3%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number">68.4%</div>
+                            <div class="stat-label">Open Rate</div>
+                            <div class="stat-change negative">
+                                <i class="fas fa-arrow-down"></i> 2.1%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-mouse-pointer"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number">24.7%</div>
+                            <div class="stat-label">Click Rate</div>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> 5.2%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="newsletter-tabs">
+            <div class="container">
+                <div class="tab-navigation">
+                    <button class="tab-btn active" data-tab="subscribers">
+                        <i class="fas fa-users"></i> Subscribers
+                    </button>
+                    <button class="tab-btn" data-tab="campaigns">
+                        <i class="fas fa-envelope"></i> Campaigns
+                    </button>
+                    <button class="tab-btn" data-tab="templates">
+                        <i class="fas fa-file-alt"></i> Templates
+                    </button>
+                    <button class="tab-btn" data-tab="analytics">
+                        <i class="fas fa-chart-line"></i> Analytics
+                    </button>
+                </div>
+
+                <div class="tab-content">
+                    <div class="tab-pane active" id="subscribers">
+                        <div class="subscribers-toolbar">
+                            <div class="toolbar-left">
+                                <div class="search-box">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" placeholder="Search subscribers..." id="searchSubscribers">
+                                </div>
+                                <div class="filter-dropdown">
+                                    <select class="filter-select" id="statusFilter">
+                                        <option value="">All Status</option>
+                                        <option value="active">Active</option>
+                                        <option value="unsubscribed">Unsubscribed</option>
+                                        <option value="bounced">Bounced</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="toolbar-right">
+                                <button class="btn btn-secondary" id="exportSubscribers">
+                                    <i class="fas fa-download"></i> Export
+                                </button>
+                                <button class="btn btn-primary" id="addSubscriber">
+                                    <i class="fas fa-user-plus"></i> Add Subscriber
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="subscribers-table">
+                            <div class="table-header">
+                                <div class="table-cell">
+                                    <input type="checkbox" class="select-all">
+                                </div>
+                                <div class="table-cell">Email</div>
+                                <div class="table-cell">Name</div>
+                                <div class="table-cell">Status</div>
+                                <div class="table-cell">Subscribed</div>
+                                <div class="table-cell">Actions</div>
+                            </div>
+                            <div class="table-body">
+                                <div class="table-row">
+                                    <div class="table-cell">
+                                        <input type="checkbox" class="select-row">
+                                    </div>
+                                    <div class="table-cell">
+                                        <div class="subscriber-info">
+                                            <i class="fas fa-envelope"></i>
+                                            john.doe@example.com
+                                        </div>
+                                    </div>
+                                    <div class="table-cell">John Doe</div>
+                                    <div class="table-cell">
+                                        <span class="status-badge active">Active</span>
+                                    </div>
+                                    <div class="table-cell">Jan 15, 2026</div>
+                                    <div class="table-cell">
+                                        <div class="row-actions">
+                                            <button class="btn-action edit" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-action delete" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="table-row">
+                                    <div class="table-cell">
+                                        <input type="checkbox" class="select-row">
+                                    </div>
+                                    <div class="table-cell">
+                                        <div class="subscriber-info">
+                                            <i class="fas fa-envelope"></i>
+                                            jane.smith@example.com
+                                        </div>
+                                    </div>
+                                    <div class="table-cell">Jane Smith</div>
+                                    <div class="table-cell">
+                                        <span class="status-badge active">Active</span>
+                                    </div>
+                                    <div class="table-cell">Jan 20, 2026</div>
+                                    <div class="table-cell">
+                                        <div class="row-actions">
+                                            <button class="btn-action edit" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-action delete" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="table-row">
+                                    <div class="table-cell">
+                                        <input type="checkbox" class="select-row">
+                                    </div>
+                                    <div class="table-cell">
+                                        <div class="subscriber-info">
+                                            <i class="fas fa-envelope"></i>
+                                            mike.wilson@example.com
+                                        </div>
+                                    </div>
+                                    <div class="table-cell">Mike Wilson</div>
+                                    <div class="table-cell">
+                                        <span class="status-badge unsubscribed">Unsubscribed</span>
+                                    </div>
+                                    <div class="table-cell">Feb 1, 2026</div>
+                                    <div class="table-cell">
+                                        <div class="row-actions">
+                                            <button class="btn-action edit" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-action delete" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pagination">
+                            <button class="btn-pagination prev" disabled>
+                                <i class="fas fa-chevron-left"></i> Previous
+                            </button>
+                            <div class="page-numbers">
+                                <button class="page-number active">1</button>
+                                <button class="page-number">2</button>
+                                <button class="page-number">3</button>
+                                <span class="page-dots">...</span>
+                                <button class="page-number">12</button>
+                            </div>
+                            <button class="btn-pagination next">
+                                Next <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane" id="campaigns">
+                        <div class="campaigns-grid">
+                            <div class="campaign-card">
+                                <div class="campaign-header">
+                                    <div class="campaign-status sent">
+                                        <i class="fas fa-check"></i> Sent
+                                    </div>
+                                    <div class="campaign-date">Feb 5, 2026</div>
+                                </div>
+                                <div class="campaign-content">
+                                    <h3 class="campaign-title">Weekly Digest - Latest Tech News</h3>
+                                    <p class="campaign-description">Your weekly roundup of the latest technology news and updates from our blog.</p>
+                                    <div class="campaign-stats">
+                                        <div class="stat">
+                                            <span class="stat-number">8,942</span>
+                                            <span class="stat-label">Sent</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="stat-number">6,124</span>
+                                            <span class="stat-label">Opened</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="stat-number">1,892</span>
+                                            <span class="stat-label">Clicked</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="campaign-actions">
+                                    <button class="btn-action view" title="View">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn-action duplicate" title="Duplicate">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                    <button class="btn-action delete" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="campaign-card">
+                                <div class="campaign-header">
+                                    <div class="campaign-status scheduled">
+                                        <i class="fas fa-clock"></i> Scheduled
+                                    </div>
+                                    <div class="campaign-date">Feb 10, 2026</div>
+                                </div>
+                                <div class="campaign-content">
+                                    <h3 class="campaign-title">Design Trends Newsletter</h3>
+                                    <p class="campaign-description">Explore the latest design trends and get inspired by creative works from around the world.</p>
+                                    <div class="campaign-stats">
+                                        <div class="stat">
+                                            <span class="stat-number">-</span>
+                                            <span class="stat-label">Sent</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="stat-number">-</span>
+                                            <span class="stat-label">Opened</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="stat-number">-</span>
+                                            <span class="stat-label">Clicked</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="campaign-actions">
+                                    <button class="btn-action edit" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-action duplicate" title="Duplicate">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                    <button class="btn-action delete" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="campaign-card">
+                                <div class="campaign-header">
+                                    <div class="campaign-status draft">
+                                        <i class="fas fa-file-alt"></i> Draft
+                                    </div>
+                                    <div class="campaign-date">Feb 8, 2026</div>
+                                </div>
+                                <div class="campaign-content">
+                                    <h3 class="campaign-title">Marketing Tips & Strategies</h3>
+                                    <p class="campaign-description">Proven marketing strategies and tips to help grow your business and reach more customers.</p>
+                                    <div class="campaign-stats">
+                                        <div class="stat">
+                                            <span class="stat-number">-</span>
+                                            <span class="stat-label">Sent</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="stat-number">-</span>
+                                            <span class="stat-label">Opened</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="stat-number">-</span>
+                                            <span class="stat-label">Clicked</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="campaign-actions">
+                                    <button class="btn-action edit" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-action duplicate" title="Duplicate">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                    <button class="btn-action delete" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane" id="templates">
+                        <div class="templates-grid">
+                            <div class="template-card">
+                                <div class="template-preview">
+                                    <div class="template-thumbnail">
+                                        <i class="fas fa-newspaper"></i>
+                                    </div>
+                                </div>
+                                <div class="template-info">
+                                    <h3 class="template-name">Newsletter Template</h3>
+                                    <p class="template-description">Clean and professional newsletter template perfect for weekly updates.</p>
+                                    <div class="template-actions">
+                                        <button class="btn btn-primary btn-sm">Use Template</button>
+                                        <button class="btn btn-secondary btn-sm">Preview</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="template-card">
+                                <div class="template-preview">
+                                    <div class="template-thumbnail">
+                                        <i class="fas fa-bullhorn"></i>
+                                    </div>
+                                </div>
+                                <div class="template-info">
+                                    <h3 class="template-name">Promotional Template</h3>
+                                    <p class="template-description">Eye-catching template designed for promotional campaigns and announcements.</p>
+                                    <div class="template-actions">
+                                        <button class="btn btn-primary btn-sm">Use Template</button>
+                                        <button class="btn btn-secondary btn-sm">Preview</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="template-card">
+                                <div class="template-preview">
+                                    <div class="template-thumbnail">
+                                        <i class="fas fa-image"></i>
+                                    </div>
+                                </div>
+                                <div class="template-info">
+                                    <h3 class="template-name">Gallery Template</h3>
+                                    <p class="template-description">Visual-focused template perfect for showcasing images and portfolios.</p>
+                                    <div class="template-actions">
+                                        <button class="btn btn-primary btn-sm">Use Template</button>
+                                        <button class="btn btn-secondary btn-sm">Preview</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane" id="analytics">
+                        <div class="analytics-dashboard">
+                            <div class="chart-container">
+                                <h3 class="chart-title">Subscriber Growth</h3>
+                                <div class="chart-placeholder">
+                                    <i class="fas fa-chart-line"></i>
+                                    <p>Subscriber growth chart will be displayed here</p>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <h3 class="chart-title">Campaign Performance</h3>
+                                <div class="chart-placeholder">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <p>Campaign performance chart will be displayed here</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal" id="createCampaignModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Create New Campaign</h2>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="campaign-form" id="campaignForm">
+                    <div class="form-group">
+                        <label for="campaignName">Campaign Name</label>
+                        <input type="text" id="campaignName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="campaignSubject">Email Subject</label>
+                        <input type="text" id="campaignSubject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="campaignTemplate">Template</label>
+                        <select id="campaignTemplate" name="template" required>
+                            <option value="">Select a template</option>
+                            <option value="newsletter">Newsletter Template</option>
+                            <option value="promotional">Promotional Template</option>
+                            <option value="gallery">Gallery Template</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="campaignContent">Content</label>
+                        <div class="editor-toolbar">
+                            <button type="button" class="editor-btn" data-command="bold">
+                                <i class="fas fa-bold"></i>
+                            </button>
+                            <button type="button" class="editor-btn" data-command="italic">
+                                <i class="fas fa-italic"></i>
+                            </button>
+                            <button type="button" class="editor-btn" data-command="underline">
+                                <i class="fas fa-underline"></i>
+                            </button>
+                            <button type="button" class="editor-btn" data-command="insertUnorderedList">
+                                <i class="fas fa-list-ul"></i>
+                            </button>
+                            <button type="button" class="editor-btn" data-command="insertOrderedList">
+                                <i class="fas fa-list-ol"></i>
+                            </button>
+                            <button type="button" class="editor-btn" data-command="createLink">
+                                <i class="fas fa-link"></i>
+                            </button>
+                            <button type="button" class="editor-btn" data-command="insertImage">
+                                <i class="fas fa-image"></i>
+                            </button>
+                        </div>
+                        <div class="editor-content" contenteditable="true" id="campaignContent"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="campaignList">Recipient List</label>
+                        <select id="campaignList" name="list" required>
+                            <option value="all">All Subscribers</option>
+                            <option value="active">Active Subscribers</option>
+                            <option value="recent">Recent Subscribers</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="campaignSchedule">Schedule</label>
+                        <div class="schedule-options">
+                            <label class="radio-label">
+                                <input type="radio" name="schedule" value="now" checked>
+                                <span>Send Now</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="schedule" value="scheduled">
+                                <span>Schedule for later</span>
+                            </label>
+                        </div>
+                        <input type="datetime-local" id="campaignDateTime" name="datetime" style="display: none;">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                <button type="button" class="btn btn-outline" id="saveDraftBtn">Save Draft</button>
+                <button type="submit" form="campaignForm" class="btn btn-primary">Create Campaign</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-feather-alt"></i>
+                        <span>BlogCraft</span>
+                    </div>
+                    <p class="footer-description">Create, manage, and publish amazing blog content with our powerful content creation platform.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="posts.html">Posts</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="newsletter.html">Newsletter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 BlogCraft. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

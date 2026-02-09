@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Content Creator - Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-feather-alt"></i>
+                    <span>BlogCraft</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link active">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="posts.html" class="nav-link">Posts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="categories.html" class="nav-link">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="newsletter.html" class="nav-link">Newsletter</a>
+                    </li>
+                </ul>
+                <div class="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Create Amazing Blog Content</h1>
+                    <p class="hero-subtitle">Manage your posts, organize categories, and grow your audience with our powerful content creation tools</p>
+                    <div class="hero-buttons">
+                        <a href="posts.html" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Create New Post
+                        </a>
+                        <a href="newsletter.html" class="btn btn-secondary">
+                            <i class="fas fa-envelope"></i> Subscribe Newsletter
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-illustration">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h2 class="section-title">Powerful Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <h3 class="feature-title">Rich Text Editor</h3>
+                        <p class="feature-description">Create beautiful content with our intuitive WYSIWYG editor supporting markdown and HTML</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-folder"></i>
+                        </div>
+                        <h3 class="feature-title">Category Management</h3>
+                        <p class="feature-description">Organize your content with custom categories and tags for better navigation</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="feature-title">Analytics Dashboard</h3>
+                        <p class="feature-description">Track your blog performance with detailed analytics and insights</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="feature-title">Newsletter System</h3>
+                        <p class="feature-description">Build your audience with automated newsletter campaigns</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3 class="feature-title">Mobile Responsive</h3>
+                        <p class="feature-description">Perfect viewing experience on all devices with responsive design</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3 class="feature-title">SEO Optimized</h3>
+                        <p class="feature-description">Built-in SEO tools to help your content rank higher in search results</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="1250">0</div>
+                        <div class="stat-label">Posts Created</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="45">0</div>
+                        <div class="stat-label">Categories</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="8900">0</div>
+                        <div class="stat-label">Subscribers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="98">0</div>
+                        <div class="stat-label">Satisfaction %</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="recent-posts">
+            <div class="container">
+                <h2 class="section-title">Recent Posts</h2>
+                <div class="posts-grid" id="recentPostsGrid">
+                    <div class="post-card">
+                        <div class="post-image">
+                            <img src="https://picsum.photos/seed/blog1/400/250.jpg" alt="Post thumbnail">
+                        </div>
+                        <div class="post-content">
+                            <div class="post-category">Technology</div>
+                            <h3 class="post-title">Getting Started with Web Development</h3>
+                            <p class="post-excerpt">Learn the fundamentals of web development and start your journey as a developer...</p>
+                            <div class="post-meta">
+                                <span class="post-date"><i class="far fa-calendar"></i> Feb 5, 2026</span>
+                                <span class="post-read-time"><i class="far fa-clock"></i> 5 min read</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-card">
+                        <div class="post-image">
+                            <img src="https://picsum.photos/seed/blog2/400/250.jpg" alt="Post thumbnail">
+                        </div>
+                        <div class="post-content">
+                            <div class="post-category">Design</div>
+                            <h3 class="post-title">UI/UX Best Practices for 2026</h3>
+                            <p class="post-excerpt">Discover the latest trends and best practices in user interface and experience design...</p>
+                            <div class="post-meta">
+                                <span class="post-date"><i class="far fa-calendar"></i> Feb 3, 2026</span>
+                                <span class="post-read-time"><i class="far fa-clock"></i> 8 min read</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-card">
+                        <div class="post-image">
+                            <img src="https://picsum.photos/seed/blog3/400/250.jpg" alt="Post thumbnail">
+                        </div>
+                        <div class="post-content">
+                            <div class="post-category">Marketing</div>
+                            <h3 class="post-title">Content Marketing Strategies That Work</h3>
+                            <p class="post-excerpt">Explore proven content marketing strategies to grow your audience and engagement...</p>
+                            <div class="post-meta">
+                                <span class="post-date"><i class="far fa-calendar"></i> Feb 1, 2026</span>
+                                <span class="post-read-time"><i class="far fa-clock"></i> 6 min read</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <a href="posts.html" class="btn btn-outline">View All Posts</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-feather-alt"></i>
+                        <span>BlogCraft</span>
+                    </div>
+                    <p class="footer-description">Create, manage, and publish amazing blog content with our powerful content creation platform.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="posts.html">Posts</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="newsletter.html">Newsletter</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Newsletter</h4>
+                    <p class="footer-description">Subscribe to get the latest updates and tips.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit" class="btn btn-primary btn-sm">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 BlogCraft. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
